@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Divine Vastu"
+version = "1.0.0"
+id = "artifacts/divine-vastu"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25861
+
+[services.development]
+run = "pnpm --filter @workspace/divine-vastu run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/divine-vastu", "run", "build" ]
+publicDir = "artifacts/divine-vastu/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25861"
+BASE_PATH = "/"
